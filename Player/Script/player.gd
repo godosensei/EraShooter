@@ -5,11 +5,17 @@ var SPEED = 6.0
 var JUMP_VELOCITY = 10.0
 var gravity = 25.0
 var mouse_sens = 0.01
+var health = 100
+
 var direction: Vector3 = Vector3.ZERO
+
 
 @onready var head: Node3D = $Head
 @onready var mesh: MeshInstance3D = $Mesh
 @onready var camera_3d: Camera3D = $Head/Camera3D
+@onready var ray_cast_3d: RayCast3D = $Head/Camera3D/RayCast3D
+@onready var health_label: Label3D = $HealthLabel
+@onready var muzzle_flash: GPUParticles3D = $Head/Hand/Gun_Rifle2/GPUParticles3D
 
 
 func _enter_tree() -> void:
@@ -22,16 +28,20 @@ func _ready() -> void:
 	# Only the owner should capture the mouse
 	if is_multiplayer_authority():
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		
+	# Assigning Random color to each player
+		var material := mesh.get_active_material(0)
+		
+		if material:
+			material = material.duplicate()
+			mesh.set_surface_override_material(0, material)
+			material.albedo_color = Color.from_hsv(randf(), 0.8, 0.9)
+	
 	
 	camera_3d.current = is_multiplayer_authority()
 
-	# Give player a random color
-	var material := mesh.get_active_material(0)
 
-	if material:
-		material = material.duplicate()
-		mesh.set_surface_override_material(0, material)
-		material.albedo_color = Color.from_hsv(randf(), 0.8, 0.9)
+
 
 
 func _input(event: InputEvent) -> void:
@@ -53,9 +63,21 @@ func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
 
+	
+
+
+	if health <=0:
+		position = Vector3(0,1,0)
+		health = 100
+		
+	health_label.text = str(health)
 	# Gravity
 	if not is_on_floor():
 		velocity.y -= gravity * delta
+
+	if Input.is_action_just_pressed("fire"):
+		muzzle_flash.emitting = true
+		_damage()
 
 	# Jump
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -74,3 +96,14 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+
+
+func _damage():
+	#if health>0:
+	#	health-=20
+	if is_multiplayer_authority():
+		if ray_cast_3d.is_colliding():
+			var target = ray_cast_3d.get_collider()
+			if target.is_in_group("player"):
+				if target.health>0:
+					target.health -=1
