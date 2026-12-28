@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://jcpjtdl35in"]
+
+[ext_resource type="Texture2D" uid="uid://b0yhxqvkxjfs3" path="res://Assets/Textures/kenney_prototype-textures/PNG/Dark/texture_09.png" id="1_cmgem"]
+[ext_resource type="Script" uid="uid://cdurwk4hugkku" path="res://Scripts/Main.gd" id="1_q1p36"]
+[ext_resource type="Material" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="3_q1p36"]
+[ext_resource type="Script" uid="uid://crjgek15e7jkl" path="res://addons/csg_blockout/scripts/shapes/csg_wedge_3d.gd" id="4_ovt37"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_q1p36"]
+rayleigh_coefficient = 1.0
+energy_multiplier = 2.0
+
+[sub_resource type="Sky" id="Sky_cmgem"]
+sky_material = SubResource("PhysicalSkyMaterial_q1p36")
+
+[sub_resource type="Environment" id="Environment_4te2q"]
+background_mode = 2
+sky = SubResource("Sky_cmgem")
+tonemap_mode = 3
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4te2q"]
+albedo_texture = ExtResource("1_cmgem")
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_triplanar = true
+
+[node name="Main" type="Node3D" unique_id=1014289149]
+script = ExtResource("1_q1p36")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1365194463]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(0.92544544, 0.84265804, 0.7211308, 1)
+light_energy = 2.0
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=650897581]
+environment = SubResource("Environment_4te2q")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1707084983]
+material_override = SubResource("StandardMaterial3D_4te2q")
+use_collision = true
+collision_layer = 2
+size = Vector3(500, 1, 500)
+
+[node name="SpawnPoint" type="Node3D" parent="." unique_id=566375565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=736920194]
+_spawnable_scenes = PackedStringArray("uid://yhq6uxhhpuxe")
+spawn_path = NodePath("../SpawnPoint")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=927677389]
+
+[node name="HostButton" type="Button" parent="CanvasLayer" unique_id=1279572154]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Host"
+
+[node name="Box" type="CSGBox3D" parent="." unique_id=1135886398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32192993, 1, 10.508507)
+use_collision = true
+collision_layer = 2
+size = Vector3(16.027771, 1, 9.982986)
+material = ExtResource("3_q1p36")
+
+[node name="Room" type="CSGCombiner3D" parent="." unique_id=492209233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.749998, -15.5)
+use_collision = true
+collision_layer = 2
+
+[node name="Shell" type="CSGBox3D" parent="Room" unique_id=945622094]
+size = Vector3(18, 6.500004, 13)
+material = ExtResource("3_q1p36")
+
+[node name="Hollow" type="CSGBox3D" parent="Room" unique_id=1257158394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004571438, 0)
+operation = 2
+size = Vector3(17.5, 6.5108614, 12.5)
+material = ExtResource("3_q1p36")
+
+[node name="Door" type="CSGBox3D" parent="Room" unique_id=2069409229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, -2.1140118, 6.374999)
+operation = 2
+size = Vector3(1.5, 2.7280273, 0.28999823)
+material = ExtResource("3_q1p36")
+
+[node name="Box_02" type="CSGBox3D" parent="Room" unique_id=1042690252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0459776, 3.390602, -2.4256763)
+use_collision = true
+size = Vector3(21.908045, 0.671875, 17.648647)
+material = ExtResource("3_q1p36")
+
+[node name="Cut" type="CSGBox3D" parent="Room" unique_id=1016702865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5291681, 3.250001, -2.314003)
+operation = 2
+size = Vector3(6.9416633, 1.020002, 6)
+material = ExtResource("3_q1p36")
+
+[node name="dw" type="CSGPolygon3D" parent="Room" unique_id=1281944399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3251538, -3.5143166, 0.5)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 10.33942, 7.25, 10.33942, 0)
+depth = 5.0
+material = ExtResource("3_q1p36")
+script = ExtResource("4_ovt37")
+size = Vector3(10.33942, 7.25, 5)
+
+[node name="Room_02" type="CSGCombiner3D" parent="Room" unique_id=1608152024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.125, 4.2407556, -2.375)
+use_collision = true
+
+[node name="Shell" type="CSGBox3D" parent="Room/Room_02" unique_id=1176175050]
+size = Vector3(21.25, 1.5184927, 17.25)
+material = ExtResource("3_q1p36")
+
+[node name="Hollow" type="CSGBox3D" parent="Room/Room_02" unique_id=1850081284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+operation = 2
+size = Vector3(20.75, 1.2784929, 16.75)
+material = ExtResource("3_q1p36")
+
+[node name="Cut" type="CSGBox3D" parent="Room/Room_02" unique_id=1034748547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.98214865, -0.25)
+operation = 2
+size = Vector3(17.75, 0.9657071, 13.75)
+material = ExtResource("3_q1p36")
+
+[connection signal="spawned" from="MultiplayerSpawner" to="." method="_on_multiplayer_spawner_spawned"]
+[connection signal="pressed" from="CanvasLayer/HostButton" to="." method="_on_host_button_pressed"]
