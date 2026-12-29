@@ -58,9 +58,9 @@ func initialize_player(player: CharacterBody3D) -> void:
 
 	player.position = $SpawnPoint.position
 
-	for other in players:
-		player.add_collision_exception_with(other)
-		other.add_collision_exception_with(player)
+	#for other in players:
+	#	player.add_collision_exception_with(other)
+	#	other.add_collision_exception_with(player)
 
 	players.append(player)
 

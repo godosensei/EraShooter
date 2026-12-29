@@ -17,6 +17,7 @@ background_mode = 2
 sky = SubResource("Sky_cmgem")
 tonemap_mode = 3
 glow_enabled = true
+glow_blend_mode = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4te2q"]
 albedo_texture = ExtResource("1_cmgem")
